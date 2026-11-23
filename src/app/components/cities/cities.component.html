@@ -1,0 +1,16 @@
+<div class="w-full flex flex-col items-center gap-[20px] py-[50px]">
+    <h1 class="font-[Inter_Tight] font-semibold text-[40px] text-black">Cities</h1>
+    <div class="w-[1000px]">
+        <data-list 
+            [items]="(cities$ | async) ?? []" 
+            [keys]="keys" 
+            [totalCount]="(totalCount$|async) ?? 0" 
+            [filtration]="true" 
+            (onPage)="refreshList($event)" 
+            (onSearch)="refreshList($event)" 
+            (onFilter)="showFilter = $event"
+            (onDetails)="toDetails($event)"
+            ></data-list>
+    </div>
+    <div *ngIf="showFilter" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50"><filter [selectedCountries]="selectedCountries" (close)="showFilter = false" (filter)="getFilterData($event)"></filter></div>
+</div>

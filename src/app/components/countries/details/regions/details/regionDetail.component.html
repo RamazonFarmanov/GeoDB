@@ -1,0 +1,40 @@
+<div class=" w-full grid grid-cols-[40%_60%] gap-[20px] p-[50px]">
+    <div *ngIf="region === undefined">Loading...</div>
+    <div *ngIf="region !== undefined" class="flex flex-col gap-[10px]">
+        <div class="w-full grid grid-cols-[30%_70%]">
+            <p class="m-[10px] font-[Inter_Tight] font-normal text-[30px] text-black">Country:</p>
+            <button
+                (click)="toCountry()"
+                class="w-full px-[20px] py-[10px] rounded-full border-[2px] border-gray-300 bg-white hover:bg-gray-300">
+                <span class="font-[Inter_Tight] font-semibold text-[30px] text-black">{{countryName}}</span>
+            </button>
+        </div>
+        <div class="grid grid-cols-[30%_70%] text-center">
+            <div class="col-span-2 w-full p-[10px] text-center border-[1px] border-black">
+                <h1 class="font-[Inter_Tight] font-semibold text-[40px] text-black">{{region.name}}</h1>
+            </div>
+            <div class="w-full p-[10px] text-center border-[1px] border-black">
+                <p class="font-[Inter_Tight] font-nprmal text-[40px] text-black">Capital:</p>
+            </div>
+            <div class="w-full p-[10px] text-center border-[1px] border-black">
+                <p class="font-[Inter_Tight] font-nprmal text-[40px] text-black">{{region.capital}}</p>
+            </div>
+        </div>
+    </div>
+    <div class="w-full border-[1px] border-gray-300">
+        <div class="flex border-b border-gray-300">
+            <button (click)="toDivisions()"
+                [ngClass]="activeTab === 1 ? 'text-blue-500 border-b-2 border-blue-500' : 'text-gray-600'"
+                class="px-4 py-2">Divisions</button>
+            <button (click)="toCities()"
+                [ngClass]="activeTab === 2 ? 'text-blue-500 border-b-2 border-blue-500' : 'text-gray-600'"
+                class="px-4 py-2">Cities</button>
+            <button (click)="toPlaces()"
+                [ngClass]="activeTab === 3 ? 'text-blue-500 border-b-2 border-blue-500' : 'text-gray-600'"
+                class="px-4 py-2">Places</button>
+        </div>
+        <div class="p-[20px]">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</div>

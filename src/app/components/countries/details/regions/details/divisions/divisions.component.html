@@ -1,0 +1,5 @@
+<div class="w-full flex flex-col items-center gap-[20px]">
+    <div class="w-full">
+        <data-list [items]="(divisions$ | async) ?? []" [keys]="keys" [totalCount]="(totalCount$ | async) ?? 0" (onPage)="getDivisions($event)" (onSearch)="getDivisions($event)" (onDetails)="toLocation($event)"></data-list>
+    </div>
+</div>

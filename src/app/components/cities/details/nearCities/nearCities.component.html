@@ -1,0 +1,15 @@
+<div class="w-full flex flex-col items-center gap-[20px]">
+    <div class="w-full">
+        <data-list 
+            [items]="(cities$|async) ?? []" 
+            [keys]="keys" 
+            [totalCount]="(totalCount$|async) ?? 0" 
+            [filtration]="true" 
+            (onPage)="getCities($event)" 
+            (onSearch)="getCities($event)" 
+            (onFilter)="showFilter = $event"
+            (onDetails)="toCityDetails($event)"
+            ></data-list>
+    </div>
+    <div *ngIf="showFilter" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50"><distance-filter [distance]="requestParams.radius" (close)="showFilter = false" (filter)="getFilterData($event)"></distance-filter></div>
+</div>

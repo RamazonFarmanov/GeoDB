@@ -1,0 +1,51 @@
+<div class="w-full flex flex-col items-center gap-[20px]">
+    <div class="w-full h-[40px] flex rounded-[5px] border-[1px]">
+        <input class="w-[80%] h-full px-[10px] rounded-l-[5px]" type="text" [formControl]="prefix">
+        <button class="h-full border-l-[1px] hover:bg-gray-300" [ngClass]="filtration ? 'w-[10%]' : 'w-[20%] rounded-r-[5px]'" (click)="search()">
+            <span>Search</span>
+        </button>
+        <button class="w-[10%] h-full p-[5px] flex flex-col items-center rounded-r-[5px] border-l-[1px] hover:bg-gray-300" [ngClass]="filtration ? '' : 'hidden'" (click)="openFilter()">
+            <svg xmlns="http://www.w3.org/2000/svg" height="30" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M5 12V4m14 16v-3M5 20v-4m14-3V4m-7 3V4m0 16v-9"/><circle cx="5" cy="14" r="2"/><circle cx="12" cy="9" r="2"/><circle cx="19" cy="15" r="2"/></g></svg>
+        </button>
+    </div>
+    <div class="w-full rounded-[10px] overflow-hidden border-[1px] border-black border-collapse">
+        <table class="w-full">
+            <thead class="h-[50px]">
+                @for(key of keys; track $index){
+                <th class="font-[Inter_Tight] font-semibold text-[24px] text-black text-center">{{key}}</th>
+                }
+                <th class="w-[100px] font-[Inter_Tight] font-semibold text-[24px] text-black text-center">Detail</th>
+            </thead>
+            <tbody>
+                @for (item of items; track $index) {
+                <tr class="h-[50px] border-t-[1px] border-black">
+                    @for(key of keys; track $index){
+                    <td class="font-[Inter_Tight] text-[24px] text-black text-center">{{item[key]}}</td>
+                    }
+                    <td class="text-center">
+                        <button class="px-[10px] py-[5px] rounded-[5px] bg-blue-400 hover:bg-blue-600"
+                            (click)="toDetails(item)">
+                            <span
+                                class="font-[Inter_Tight] font-normal text-[18px] text-white text-center">Detail</span>
+                        </button>
+                    </td>
+                </tr>
+                }
+                <tr class="h-[50px] border-t-[1px] border-black" *ngIf="items.length == 0">
+                    <td [colSpan]="keys.length + 1" class="font-[Inter_Tight] text-[24px] text-black text-center">No data</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="w-full flex flex-col items-center">
+        <div class="flex gap-[15px]">
+            <a class="font-[Inter_Tight] text-[24px] text-blue-600 hover:cursor-pointer" (click)="toPage(1)">{{"\<\<"}}</a>
+            <a *ngIf="currentPage == 1" class="font-[Inter_Tight] text-[24px] text-black hover:cursor-pointer">{{currentPage}}</a>
+            <a *ngIf="currentPage != 1" class="font-[Inter_Tight] text-[24px] text-blue-600 hover:cursor-pointer" (click)="toPage(currentPage-1)">{{currentPage-1}}</a>
+            <a *ngIf="currentPage != 1 && currentPage != pages" class="font-[Inter_Tight] text-[24px] text-black hover:cursor-pointer">{{currentPage}}</a>
+            <a *ngIf="currentPage != pages" class="font-[Inter_Tight] text-[24px] text-blue-600 hover:cursor-pointer" (click)="toPage(currentPage+1)">{{currentPage+1}}</a>
+            <a *ngIf="currentPage == pages && pages != 1" class="font-[Inter_Tight] text-[24px] text-black hover:cursor-pointer">{{currentPage}}</a>
+            <a class="font-[Inter_Tight] text-[24px] text-blue-600 hover:cursor-pointer" (click)="toPage(pages)">{{"\>\>"}}</a>
+        </div>
+    </div>
+</div>

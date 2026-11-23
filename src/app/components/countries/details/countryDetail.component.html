@@ -1,0 +1,98 @@
+<div class="w-full grid grid-cols-[30%_70%] gap-[20px] p-[50px]">
+    <div class="w-full flex flex-col gap-[20px]">
+        <div *ngIf="country == undefined">Loading...</div>
+        <div *ngIf="country !== undefined" class="w-full flex flex-col gap-[20px]">
+            <img class="w-[600px] border-[1px] border-gray-300" [src]="country.flagImageUri" alt="country_flag">
+            <div class="w-full grid grid-cols-2 border-collapse text-center border-[1px]">
+                <div class="col-span-2 border-[1px]">
+                    <h1 class="font-[Inter_Tight] font-semibold text-[50px] text-black">{{country.name}}</h1>
+                </div>
+                <div class="felx flex-row gap-[30px] border-[1px]">
+                    <p class="col-span-2 font-[Inter_Tight] font-semibold text-[30px] text-black">Code:</p>
+                    <p class="col-span-2 font-[Inter_Tight] font-normal text-[30px] text-black">{{country.code}}</p>
+                </div>
+                <div class="felx flex-row gap-[30px] border-[1px]">
+                    <p class="col-span-2 font-[Inter_Tight] font-semibold text-[30px] text-black">Capital:</p>
+                    <p class="col-span-2 font-[Inter_Tight] font-normal text-[30px] text-black">{{country.capital}}</p>
+                </div>
+                <div class="felx flex-row gap-[30px] border-[1px]">
+                    <p class="col-span-2 font-[Inter_Tight] font-semibold text-[30px] text-black">Calling Code:</p>
+                    <p class="col-span-2 font-[Inter_Tight] font-normal text-[30px] text-black">{{country.callingCode}}
+                    </p>
+                </div>
+                <div class="felx flex-row gap-[30px] border-[1px]">
+                    <p class="col-span-2 font-[Inter_Tight] font-semibold text-[30px] text-black">Wiki Id:</p>
+                    <p class="col-span-2 font-[Inter_Tight] font-normal text-[30px] text-black">{{country.wikiDataId}}
+                    </p>
+                </div>
+                <div class="felx flex-row col-span-2 gap-[30px] border-[1px]">
+                    <p class="col-span-2 font-[Inter_Tight] font-semibold text-[30px] text-black">Currencies:</p>
+                    <p class="col-span-2 font-[Inter_Tight] font-normal text-[30px] text-black">{{getCurrCodes(country.currencyCodes)}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="w-full border-[1px] border-gray-300">
+        <div class="flex border-b border-gray-300">
+            <button (click)="toRegions()"
+                [ngClass]="activeTab === 1 ? 'text-blue-500 border-b-2 border-blue-500' : 'text-gray-600'"
+                class="px-4 py-2">Regions</button>
+            <button (click)="toCities()"
+                [ngClass]="activeTab === 2 ? 'text-blue-500 border-b-2 border-blue-500' : 'text-gray-600'"
+                class="px-4 py-2">Cities</button>
+            <button (click)="toPlaces()"
+                [ngClass]="activeTab === 3 ? 'text-blue-500 border-b-2 border-blue-500' : 'text-gray-600'"
+                class="px-4 py-2">Places</button>
+        </div>
+        <div class="p-[20px]">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</div>
+<!-- <div class="w-full grid grid-cols-3 gap-x-[20px]">
+            <div class="w-full flex flex-col border-[1px]">
+                <div class="w-full h-[50px] border-b-[1px] py-[5px] text-center">
+                    <a class="font-[Inter_Tight] font-normal text-[24px] text-blue-600" href="#" routerLink="regions">All regions</a>
+                </div>
+                <div *ngIf="regions == undefined" class="w-full flex flex-col text-center">
+                    Loading...
+                </div>
+                <div *ngIf="regions != undefined" class="w-full grid grid-cols-[auto_auto_auto] gap-y-[20px] py-[20px] text-center">
+                    @for(region of regions; track $index){
+                    <div class="text-center">
+                        <p class="font-[Inter_Tight] font-normal text-[30px] text-black">{{region.isoCode}}</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="font-[Inter_Tight] font-normal text-[30px] text-black">{{region.name}}</p>
+                    </div>
+                    <div class="text-center">
+                        <button class="px-[10px] py-[5px] rounded-[5px] bg-blue-400 hover:bg-blue-600">
+                            <span class="font-[Inter_Tight] font-normal text-[18px] text-white text-center">Cities</span>
+                        </button>
+                    </div>
+                    }
+                </div>
+            </div>
+            <div class="w-full flex flex-col text-cnter border-[1px]">
+                <div class="w-full h-[50px] border-b-[1px] py-[5px] text-center">
+                    <a class="font-[Inter_Tight] font-normal text-[24px] text-blue-600" href="#">All cities</a>
+                </div>
+                <div *ngIf="cities == undefined" class="w-full flex flex-col text-center">
+                    Loading...
+                </div>
+                <div *ngIf="cities != undefined" class="w-full flex flex-col text-center">
+                    {{cities}}
+                </div>
+            </div>
+            <div class="w-full flex flex-col text-cnter border-[1px]">
+                <div class="w-full h-[50px] border-b-[1px] py-[5px] text-center">
+                    <a class="font-[Inter_Tight] font-normal text-[24px] text-blue-600" href="#">All sites</a>
+                </div>
+                <div *ngIf="sites == undefined" class="w-full flex flex-col text-center">
+                    Loading...
+                </div>
+                <div *ngIf="sites != undefined" class="w-full flex flex-col text-center">
+                    {{sites}}
+                </div>
+            </div>
+        </div> -->

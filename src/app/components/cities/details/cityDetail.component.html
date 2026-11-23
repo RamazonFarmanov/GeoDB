@@ -1,0 +1,64 @@
+<div class="grid grid-cols-[30%_70%] gap-[20px] p-[50px]">
+    <div class="w-full flex gap-[20px] flex-col">
+        <div *ngIf="city === undefined">Loading...</div>
+        <div *ngIf="city !== undefined" class="w-full flex flex-row p-[10px] items-center border-[1px] rounded-[5px] border-gray-500 bg-gray-100">
+            <a class="font-[Inter_Tight] font-normal text-[18px] text-gray-500 hover:text-blue-600 hover:font-semibold hover:cursor-pointer" [routerLink]="[`/countries/${city.countryCode}/regions`]">{{city.country}}</a>
+            <a class="font-[Inter_Tight] font-noraml text-[18px] text-gray-500 hover:cursor-pointer">/</a>
+            <a class="font-[Inter_Tight] font-normal text-[18px] text-gray-500 hover:text-blue-600 hover:font-semibold hover:cursor-pointer" [routerLink]="[`/countries/${city.countryCode}/regions/${city.regionCode}/divisions`]" [queryParams]="{countryName: city.country}">{{city.region}}</a>
+            <a class="font-[Inter_Tight] font-noraml text-[18px] text-gray-500 hover:cursor-pointer">/</a>
+            <a class="font-[Inter_Tight] font-normal underline text-[24px] text-gray-500 hover:cursor-pointer">{{city.name}}</a>
+        </div>
+        <div *ngIf="city !== undefined" class="w-full grid grid-cols-2">
+            <div class="col-span-2 border-[1px] py-[10px] text-center">
+                <p class="font-[Inter_Tight] font-semibold text-[40px] text-black">{{city.name}}</p>
+            </div>
+            <div class="border-[1px] border-t-0 py-[10px] text-center">
+                <p class="font-[Inter_Tight] font-semibold text-[30px] text-black">Type:</p>
+            </div>
+            <div class="border-b-[1px] border-r-[1px] py-[10px] text-center">
+                <p class="font-[Inter_Tight] font-normal text-[30px] text-black">{{city.type}}</p>
+            </div>
+            <div class="border-[1px] border-t-0 py-[10px] text-center">
+                <p class="font-[Inter_Tight] font-semibold text-[30px] text-black">Country:</p>
+            </div>
+            <div class="border-b-[1px] border-r-[1px] py-[10px] text-center">
+                <p class="font-[Inter_Tight] font-normal text-[30px] text-black">{{city.country}}</p>
+            </div>
+            <div class="border-[1px] border-t-0 py-[10px] text-center">
+                <p class="font-[Inter_Tight] font-semibold text-[30px] text-black">Region:</p>
+            </div>
+            <div class="border-b-[1px] border-r-[1px] py-[10px] text-center">
+                <p class="font-[Inter_Tight] font-normal text-[30px] text-black">{{city.region}}</p>
+            </div>
+            <div class="border-[1px] border-t-0 py-[10px] text-center">
+                <p class="font-[Inter_Tight] font-semibold text-[30px] text-black">Population:</p>
+            </div>
+            <div class="border-b-[1px] border-r-[1px] py-[10px] text-center">
+                <p class="font-[Inter_Tight] font-normal text-[30px] text-black">{{city.population}}</p>
+            </div>
+            <div class="border-[1px] border-t-0 py-[10px] text-center">
+                <p class="font-[Inter_Tight] font-semibold text-[30px] text-black">Time:</p>
+            </div>
+            <div class="border-b-[1px] border-r-[1px] py-[10px] text-center">
+                <p *ngIf="timeInfo === undefined" class="font-[Inter_Tight] font-normal text-[30px] text-black">Loading...</p>
+                <app-live-time *ngIf="timeInfo !== undefined" [timeInfo]="timeInfo"></app-live-time>
+            </div>
+        </div>
+        <button class="px-[20px] py-[5px] bg-green-400 hover:bg-green-600 rounded-[5px]" (click)="showOnMap()">
+            <span class="font-[Inter_Tight] font-normal text-[24px] text-white">Show on Map</span>
+        </button>
+    </div>
+    <div class="w-full border-[1px] border-gray-300">
+        <div class="flex border-b border-gray-300">
+            <button (click)="toNearCities()"
+                [ngClass]="activeTab === 1 ? 'text-blue-500 border-b-2 border-blue-500' : 'text-gray-600'"
+                class="px-4 py-2">Divisions</button>
+            <button (click)="toPlaces()"
+                [ngClass]="activeTab === 2 ? 'text-blue-500 border-b-2 border-blue-500' : 'text-gray-600'"
+                class="px-4 py-2">Places</button>
+        </div>
+        <div class="p-[20px]">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</div>
